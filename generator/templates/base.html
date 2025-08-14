@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CaptionCraft - سازنده کپشن و هشتگ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@2.0.2"></script>
+    <script>
+        function copyText(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            navigator.clipboard.writeText(el.innerText).then(() => {
+                const btn = document.querySelector(`[data-copy='#${id}']`);
+                if (btn) {
+                    btn.innerText = 'کپي شد ✓';
+                    setTimeout(() => btn.innerText = 'کپي', 1200);
+                }
+            });
+        }
+
+        document.addEventListener('htmx:configRequest', (evt) => {
+            const cookie = document.cookie.match(/csrftoken=([^;]+)/);
+            if (cookie) {
+                evt.detail.headers['X-CSRFToken'] = cookie[1];
+            }
+        });
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800">
+<main class="max-w-4xl mx-auto p-4 sm:p-6">
+    <header class="mb-6">
+        <h1 class="text-2xl sm:text-3xl font-bold">🧠 CaptionCraft — سازنده کپشن و هشتگ فارسي</h1>
+        <p class="text-sm text-slate-600 mt-1">MVP براي توليد کپشن فروشگاهي، بسته هشتگ، CTA و ALT.</p>
+    </header>
+    {% block content %}{% endblock %}
+    <footer class="mt-10 text-xs text-slate-500">
+        <p>نسخه MVP — فقط براي تست. لطفا از داده هاي حساس استفاده نکنيد.</p>
+    </footer>
+</main>
+</body>
+</html>

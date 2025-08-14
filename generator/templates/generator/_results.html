@@ -1,0 +1,54 @@
+{% if data %}
+    <section class="bg-white rounded-2xl shadow p-4 sm:p-6 space-y-6">
+        <div class="flex items-center justify-between">
+            <h2 class="text-lg font-bold">نتايج</h2>
+            <span class="text-xs text-slate-500">زمان توليد: {{ latency }} ms</span>
+        </div>
+        <div>
+            <h3 class="font-semibold mb-2">کپشن ها</h3>
+            <div class="space-y-3">
+                {% for c in data.captions %}
+                    <div class="rounded-xl border bg-slate-50 p-3">
+                        <pre id="cap{{ forloop.counter }}" class="whitespace-pre-wrap text-sm leading-6">{{ c }}</pre>
+                        <div class="mt-2 text-right">
+                            <button data-copy="#cap{{ forloop.counter }}" onclick="copyText('cap{{ forloop.counter }}')"
+                                    class="text-xs rounded-lg border px-2 py-1 hover:bg-white">کپي
+                            </button>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        <div>
+            <h3 class="font-semibold mb-2">هشتگ ها</h3>
+            <pre id="tags"
+                 class="rounded-xl border bg-slate-50 p-3 text-sm whitespace-pre-wrap">{{ data.hashtags|join:' ' }}</pre>
+            <div class="mt-2 text-right">
+                <button data-copy="#tags" onclick="copyText('tags')"
+                        class="text-xs rounded-lg border px-2 py-1 hover:bg-white">کپي
+                </button>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+                <h3 class="font-semibold mb-2">CTA</h3>
+                <pre id="cta" class="rounded-xl border bg-slate-50 p-3 text-sm whitespace-pre-wrap">{{ data.cta }}</pre>
+                <div class="mt-2 text-right">
+                    <button data-copy="#cta" onclick="copyText('cta')"
+                            class="text-xs rounded-lg border px-2 py-1 hover:bg-white">کپي
+                    </button>
+                </div>
+            </div>
+            <div>
+                <h3 class="font-semibold mb-2">ALT Text</h3>
+                <pre id="alt"
+                     class="rounded-xl border bg-slate-50 p-3 text-sm whitespace-pre-wrap">{{ data.alt_text }}</pre>
+                <div class="mt-2 text-right">
+                    <button data-copy="#alt" onclick="copyText('alt')"
+                            class="text-xs rounded-lg border px-2 py-1 hover:bg-white">کپي
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endif %}

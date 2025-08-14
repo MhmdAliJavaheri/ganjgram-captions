@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+    <section class="bg-white rounded-2xl shadow p-4 sm:p-6">
+        <form hx-post="{% url 'generate' %}" hx-target="#results" hx-swap="innerHTML" class="space-y-4">
+            {% csrf_token %}
+            <div>
+                <label class="block text-sm font-medium mb-1">عنوان محصول *</label>
+                <input name="product_title" required
+                       class="w-full rounded-xl border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                       placeholder="مثلا: گردنبند طلا طرح مينيمال مدل Ganj">
+            </div>
+            <div>
+                <label class="block text-sm font-medium mb-1">توضيح کوتاه</label>
+                <textarea name="description" rows="3"
+                          class="w-full rounded-xl border px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                          placeholder="جنس، سايز، مخاطب، مزيت ها..."></textarea>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-sm font-medium mb-1">لحن</label>
+                    <select name="tone" class="w-full rounded-xl border px-3 py-2">
+                        <option>محاوره اي</option>
+                        <option>رسمي</option>
+                        <option>هيجاني</option>
+                        <option>مينيمال</option>
+                        <option>لوکس</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">کليدواژه ها (اختياري)</label>
+                    <input name="keywords" class="w-full rounded-xl border px-3 py-2"
+                           placeholder="زيورآلات، طلا، مينيمال، هديه">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">تعداد کپشن</label>
+                    <input name="variants" type="number" min="1" max="5" value="3"
+                           class="w-full rounded-xl border px-3 py-2">
+                </div>
+            </div>
+            <div class="flex items-center justify-between">
+                <button class="rounded-xl bg-blue-600 text-white px-4 py-2 font-semibold hover:bg-blue-700">توليد کن
+                </button>
+                <p class="text-xs text-slate-500">3 بار رايگان در روز (قابل تنظيم در تنظيمات).</p>
+            </div>
+        </form>
+    </section>
+    <div id="results" class="mt-6"></div>
+{% endblock %}
